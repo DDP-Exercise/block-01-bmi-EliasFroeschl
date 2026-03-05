@@ -20,7 +20,7 @@
  *     To do so, collect data from your users. Values within :colons: are (formatted) user-inputs;
  *     values within <angle brackets> have to be calculated by your software.
  *
- *     You - 2026-03-05
+ *     Elias Fröschl - 2026-03-05
  *******************************************************/
 
 /*
@@ -73,7 +73,54 @@ let bmr, bmi, normal, danger;
 
 console.log(LINE); // Logs the dashed-line.
 
+
 /*
  * TODO: Make sure to TEST YOUR SOFTWARE! Does it work, when People are smaller than 1 meter? Or taller than 2?
  * Tip: An 18-Year old Woman, sized 160cm with 60 kg should have a BMR of 1467 kcal and a BMI of 23.4375.
  */
+
+
+//Variablen und User Inputs die wir benötigen
+const lastName = prompt("Enter your last name:");
+const firstName = prompt("Enter your first name:");
+
+const age = Number(prompt("Enter your age in years:"));
+const heightCm = Number(prompt("Enter your height in cm (example: 178):"));
+const weightKg = Number(prompt("Enter your weight in kg:"));
+
+
+//Methode auswählen ob man Männlich  oder Weiblich ist
+let method = prompt("Choose BMR method: type male or female");
+method = method.trim().toLowerCase();
+
+while (method !== "male" && method !== "female") {
+    method = prompt("That is an invalid input. Please type male or female");
+    method = method.trim().toLowerCase();
+}
+
+//BMR Berechner:
+if (method === "female") {
+    bmr = 655 + 10 * weightKg + 2 * heightCm - 6 * age;
+} else {
+    bmr = 66 + 14 * weightKg + 5 * heightCm - 7 * age;
+}
+
+bmi = (10000 * weightKg) / (heightCm ** 2); //Das ist eine Hochzahl --> hoch 2 gibt es hier aus
+normal = (bmi >= 18 && bmi <= 25) ? "Yes" : "No";
+danger = (bmi < 16 || bmi >= 30) ? "Yes" : "No";
+
+//Darstellung in der Console --> mit padEnd gibt man der linken spalte eine fixe breite so bleibt alles gleich untereinander --> gegoogled da das mit \t nicht gut funktioniert hat
+
+const heightM = (heightCm / 100).toFixed(2).replace(".", ","); //für die richtige Darstellung was auch verhindert das es falsch geschrieben wird
+
+console.log(LINE);
+console.log("Name:".padEnd(24) + lastName.toUpperCase() + ", " + firstName);
+console.log(LINE);
+console.log("Age:".padEnd(24) + age + " Years");
+console.log("Height:".padEnd(24) + heightM + "m");
+console.log("Weight:".padEnd(24) + weightKg + " kg");
+console.log("Basal Metabolic Rate:".padEnd(24) + Math.round(bmr) + " kcal");
+console.log("Body Mass Index:".padEnd(24) + bmi);
+console.log("Normal Weight:".padEnd(24) + normal);
+console.log("Danger:".padEnd(24) + danger);
+console.log(LINE);
